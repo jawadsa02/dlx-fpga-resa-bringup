@@ -1,0 +1,28 @@
+# Vivado
+*.jou
+*.log
+*.str
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+.Xil/
+vivado*.backup.jou
+vivado*.backup.log
+
+# Bitstreams & build outputs (keep release bitstreams in GitHub Releases instead)
+*.bit
+*.bin
+*.ltx
+*.dcp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
