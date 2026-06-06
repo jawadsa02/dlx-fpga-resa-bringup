@@ -1,0 +1,45 @@
+name: RTL CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    name: Lint (Verilator)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Verilator
+        run: sudo apt-get update && sudo apt-get install -y verilator
+
+      - name: Lint all RTL
+        run: |
+          for f in rtl/*.v; do
+            echo "::group::Linting $f"
+            verilator --lint-only -Wall "$f"
+            echo "::endgroup::"
+          done
+
+  simulate:
+    name: Simulation (Icarus Verilog)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+
+      - name: Run self-checking testbenches
+        run: make test
+
+      - name: Upload waveforms on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failed-waveforms
+          path: "*.vcd"
+          retention-days: 7
