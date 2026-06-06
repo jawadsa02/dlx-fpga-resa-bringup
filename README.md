@@ -58,6 +58,17 @@ flowchart LR
 
 **Clocking:** all RTL blocks (DLX core, memory interface, UART bridge) are synthesized into a **single 12 MHz clock domain** driven by the board oscillator — eliminating CDC complexity for a deterministic bring-up.
 
+## 📷 Hardware & Block Diagram
+
+| | |
+|---|---|
+| ![DLX block diagram](docs/images/dlx_block_diagram.png) | ![Cmod A7](docs/images/cmod_a7_board_annotated.png) |
+| *DLX processor block diagram* | *Digilent Cmod A7 — Artix-7 35T, USB-UART, 512 KB SRAM (image: Digilent reference manual)* |
+| ![RESA GUI](docs/images/resa_software_gui.png) | ![Bus timing](docs/images/bus_timing_diagram.png) |
+| *RESA host software — memory R/W over USB-UART* | *Bus timing diagram* |
+
+Full project poster: [`docs/project-poster.pdf`](docs/project-poster.pdf)
+
 ## 🧠 My Contributions
 
 | Area | Work |
@@ -88,7 +99,7 @@ Run locally: `make test` (exits non-zero on any failure — same command CI runs
 ├── tb/             # Self-checking testbenches (unit + loopback integration)
 ├── sw/             # RESA Hardware Interface module + standalone CLI apps
 ├── constraints/    # XDC constraints for Cmod A7 (pins, 12 MHz clock)
-├── docs/           # Project poster, bring-up notes, lab validation results
+├── docs/           # Project poster (PDF), board & GUI images, bring-up notes
 ├── .github/        # CI workflow — lint + simulation on every push
 ├── Makefile        # make test — run the full verification suite
 └── README.md
