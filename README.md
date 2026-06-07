@@ -89,6 +89,9 @@ Every push triggers an automated pipeline: **Verilator lint** on all RTL + **Ica
 | `tb_uart_rx` | Unit | 18 checks — incl. **glitch rejection** and **framing-error drop** |
 | `tb_loopback` | **Integration** | 54 back-to-back frames TX→RX, scoreboard-checked, bit-exact |
 
+![Loopback waveform](docs/images/loopback_waveform.png)
+*Actual simulation output: `tx_start` pulses, the serial line carrying 0x00 / 0xFF / 0x55 / 0xAA frames back-to-back, and `rx_valid` asserting as each byte is recovered bit-exact.*
+
 Run locally: `make test` (exits non-zero on any failure — same command CI runs).
 
 ## 📁 Repository Structure
