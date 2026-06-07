@@ -43,3 +43,21 @@ jobs:
           name: failed-waveforms
           path: "*.vcd"
           retention-days: 7
+
+  synthesis:
+    name: Synthesis gate (Yosys)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y yosys
+      - run: make synth
+
+  formal:
+    name: Formal proof (SymbiYosys + z3)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y yosys z3
+      - name: Install SymbiYosys
+        run: git clone --depth 1 https://github.com/YosysHQ/sby
+      - run: make formal SBY="python3 sby/sbysrc/sby.py"

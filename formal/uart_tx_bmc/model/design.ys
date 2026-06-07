@@ -1,0 +1,9 @@
+# running in formal/uart_tx_bmc/src/
+read_verilog -formal -DFORMAL_SMALL uart_tx_wrapper.sv
+read_verilog -formal uart_tx.v
+prep -top uart_tx_wrapper
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

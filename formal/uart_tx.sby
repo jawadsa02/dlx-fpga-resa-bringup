@@ -1,0 +1,21 @@
+[tasks]
+bmc
+cover
+
+[options]
+bmc: mode bmc
+bmc: depth 30
+cover: mode cover
+cover: depth 30
+
+[engines]
+smtbmc z3
+
+[script]
+read_verilog -formal -DFORMAL_SMALL uart_tx_wrapper.sv
+read_verilog -formal uart_tx.v
+prep -top uart_tx_wrapper
+
+[files]
+formal/uart_tx_wrapper.sv
+rtl/uart_tx.v

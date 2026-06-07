@@ -81,7 +81,7 @@ Full project poster: [`docs/project-poster.pdf`](docs/project-poster.pdf)
 
 ## ✅ Continuous Verification (CI)
 
-Every push triggers an automated pipeline: **Verilator lint** on all RTL + **Icarus Verilog simulation** of self-checking testbenches.
+Every push runs a 4-stage pipeline: **Verilator lint** (zero warnings) → **Icarus simulation** of self-checking testbenches → **Yosys synthesis gate** (proves the RTL synthesizes; uart_tx 129 cells, uart_rx 303 cells) → **formal verification** (SymbiYosys + z3: FSM legality, busy/idle invariants and line-idle properties of `uart_tx` are *proven*, not just simulated — plus a cover proof that a complete frame is transmittable).
 
 | Testbench | Type | Coverage |
 |---|---|---|

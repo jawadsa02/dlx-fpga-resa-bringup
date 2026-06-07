@@ -23,6 +23,9 @@ module uart_rx #(
 );
 
     localparam integer CLKS_PER_BIT = CLK_FREQ_HZ / BAUD_RATE;
+    localparam [31:0]  CPB32        = CLKS_PER_BIT;
+    localparam [15:0]  CNT_LAST     = CPB32[15:0] - 16'd1;
+    localparam [15:0]  CNT_HALF     = CPB32[16:1] - 16'd1;   // (CPB/2) - 1
 
     localparam [1:0] S_IDLE  = 2'd0,
                      S_START = 2'd1,
@@ -60,7 +63,7 @@ module uart_rx #(
 
                 // wait to the MIDDLE of the start bit, re-validate it
                 S_START: begin
-                    if (clk_cnt == (CLKS_PER_BIT/2) - 1) begin
+                    if (clk_cnt == CNT_HALF) begin
                         clk_cnt <= 16'd0;
                         if (rx_sync == 1'b0)
                             state <= S_DATA;        // genuine start bit
@@ -72,7 +75,7 @@ module uart_rx #(
 
                 // sample each data bit at its center (LSB first)
                 S_DATA: begin
-                    if (clk_cnt == CLKS_PER_BIT - 1) begin
+                    if (clk_cnt == CNT_LAST) begin
                         clk_cnt          <= 16'd0;
                         rx_data[bit_idx] <= rx_sync;
                         if (bit_idx == 3'd7) begin
@@ -86,7 +89,7 @@ module uart_rx #(
 
                 // sample the stop bit at its center; assert valid if high
                 S_STOP: begin
-                    if (clk_cnt == CLKS_PER_BIT - 1) begin
+                    if (clk_cnt == CNT_LAST) begin
                         clk_cnt <= 16'd0;
                         if (rx_sync == 1'b1)
                             rx_valid <= 1'b1;       // good frame

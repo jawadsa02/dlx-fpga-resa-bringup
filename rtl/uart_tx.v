@@ -22,6 +22,8 @@ module uart_tx #(
 );
 
     localparam integer CLKS_PER_BIT = CLK_FREQ_HZ / BAUD_RATE;
+    localparam [31:0]  CPB32        = CLKS_PER_BIT;
+    localparam [15:0]  CNT_LAST     = CPB32[15:0] - 16'd1;
 
     // FSM states
     localparam [1:0] S_IDLE  = 2'd0,
@@ -57,7 +59,7 @@ module uart_tx #(
 
                 S_START: begin
                     tx <= 1'b0;     // start bit
-                    if (clk_cnt == CLKS_PER_BIT - 1) begin
+                    if (clk_cnt == CNT_LAST) begin
                         clk_cnt <= 16'd0;
                         state   <= S_DATA;
                     end else
@@ -66,7 +68,7 @@ module uart_tx #(
 
                 S_DATA: begin
                     tx <= data_reg[bit_idx];   // LSB first
-                    if (clk_cnt == CLKS_PER_BIT - 1) begin
+                    if (clk_cnt == CNT_LAST) begin
                         clk_cnt <= 16'd0;
                         if (bit_idx == 3'd7) begin
                             bit_idx <= 3'd0;
@@ -79,7 +81,7 @@ module uart_tx #(
 
                 S_STOP: begin
                     tx <= 1'b1;     // stop bit
-                    if (clk_cnt == CLKS_PER_BIT - 1) begin
+                    if (clk_cnt == CNT_LAST) begin
                         clk_cnt <= 16'd0;
                         state   <= S_IDLE;
                     end else
@@ -90,6 +92,32 @@ module uart_tx #(
             endcase
         end
     end
+
+`ifdef FORMAL
+    // Internal invariants proved by SymbiYosys (see formal/uart_tx.sby)
+    reg f_past_valid = 1'b0;
+    always @(posedge clk) f_past_valid <= 1'b1;
+
+    always @(posedge clk) if (f_past_valid && rst_n) begin
+        // FSM state is always legal
+        assert (state <= S_STOP);
+        // busy if and only if a frame is in flight
+        assert (tx_busy == (state != S_IDLE));
+        // the line idles high
+        if (state == S_IDLE) assert (tx == 1'b1);
+        // start bit drives the line low
+        if (state == S_DATA || state == S_STOP) assert (clk_cnt < CLKS_PER_BIT);
+        // bit index stays in range
+        assert (bit_idx <= 3'd7);
+    end
+
+    // cover: a complete frame is transmittable
+    reg f_saw_busy = 1'b0;
+    always @(posedge clk) if (f_past_valid && rst_n) begin
+        if (tx_busy) f_saw_busy <= 1'b1;
+        cover (f_saw_busy && !tx_busy);   // frame completed
+    end
+`endif
 
 endmodule
 
