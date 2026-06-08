@@ -8,7 +8,7 @@
 ![Vivado](https://img.shields.io/badge/Toolchain-AMD%20Vivado%202024.2-E74C3C?style=flat-square)
 ![FPGA](https://img.shields.io/badge/Target-Artix--7%20(Cmod%20A7)-9B59B6?style=flat-square)
 ![Status](https://img.shields.io/badge/Validation-ACSL%20Labs%201--7%20PASS-2ECC71?style=flat-square)
-![RTL CI](https://github.com/USERNAME/dlx-fpga-resa-bringup/actions/workflows/ci.yml/badge.svg)
+![RTL CI](https://github.com/jawadsa02/dlx-fpga-resa-bringup/actions/workflows/ci.yml/badge.svg)
 
 *Tel Aviv University · Project 24-1-1-3087 · Advisor: Moris Ender*
 *Team: Jawad Saied Ahmed, Anas Azem*

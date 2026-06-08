@@ -49,10 +49,10 @@ git commit -m "Add CI pipeline with self-checking UART testbench"
 git push
 ```
 
-GitHub Actions starts automatically on push. Then add the badge to the top of the repo README (replace `USERNAME`):
+GitHub Actions starts automatically on push. Then add the badge to the top of the repo README (replace `jawadsa02`):
 
 ```markdown
-![RTL CI](https://github.com/USERNAME/dlx-fpga-resa-bringup/actions/workflows/ci.yml/badge.svg)
+![RTL CI](https://github.com/jawadsa02/dlx-fpga-resa-bringup/actions/workflows/ci.yml/badge.svg)
 ```
 
 ## Run locally
