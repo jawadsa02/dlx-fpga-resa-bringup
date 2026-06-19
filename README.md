@@ -84,7 +84,7 @@ Full poster: [`docs/project-poster.pdf`](docs/project-poster.pdf)
 
 ## RTL verification (in this repo)
 
-The UART blocks from this project are reused in the [buffered UART subsystem](https://github.com/jawadsa02/uart-buffered-subsystem). Here they are verified standalone:
+The UART blocks from this project are reused in the [buffered UART subsystem](https://github.com/jawadsa02/uart-buffered-subsystem). Here they are verified standalone. For a browser-based walkthrough of golden-model scoreboarding and fault injection, see [ai-verification-copilot](https://github.com/jawadsa02/ai-verification-copilot).
 
 ```mermaid
 flowchart LR
